@@ -1,0 +1,272 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{titlesec}
+
+% Configurações ABNT
+\geometry{left=3cm, right=2cm, top=3cm, bottom=2cm}
+\onehalfspacing
+\setlength{\parindent}{1.5cm}
+
+% Formatação de seções para ABNT
+\titleformat{\section}{\normalfont\bfseries\large}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\itshape}{\thesubsubsection}{1em}{}
+
+% Comandos personalizados
+\newcommand{\tfidf}{\textit{TF-IDF}}
+\newcommand{\cosine}{\textit{cosseno}}
+\newcommand{\query}{\textit{query}}
+\newcommand{\dataset}{\textit{dataset}}
+
+\begin{document}
+
+% Capa Simplificada
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\Large \textbf{FATEC RUBENS LARA}\par}
+    \vspace{3cm}
+    {\large \textbf{Timóteo Blank de Sousa Pereira}\par}
+    \vspace{3cm}
+    {\Large \textbf{SISTEMA DE COMPATIBILIDADE PARA APLICATIVOS DE RELACIONAMENTO}\par}
+    {\large \textbf{Baseado em Similaridade do Cosseno}\par}
+    \vfill
+    {\large \textbf{SANTOS}\par}
+    {\large \textbf{2025}\par}
+\end{titlepage}
+
+% Sumário
+\tableofcontents
+\newpage
+
+% Introdução
+\section{Introdução}
+\label{sec:introducao}
+
+No cenário contemporâneo dos aplicativos de relacionamento, a busca por parceiros compatíveis tornou-se uma questão central tanto para usuários quanto para desenvolvedores de plataformas digitais. Este trabalho aborda precisamente esse desafio através da aplicação de conceitos fundamentais da álgebra linear, especificamente a similaridade do cosseno, para criar um sistema inteligente de \textit{matching} que vai além das superficiais curtidas e \textit{swipes}.
+
+A fundamentação teórica deste projeto reside na capacidade de transformar características humanas complexas - interesses, valores, estilo de vida e aspirações - em representações matemáticas passíveis de análise quantitativa. Através da técnica \tfidf\ (Term Frequency-Inverse Document Frequency), convertemos textos descritivos dos perfis em vetores multidimensionais, onde cada dimensão corresponde a um aspecto relevante da personalidade e preferências do usuário.
+
+O processo desenvolvido segue uma metodologia claramente estruturada em quatro etapas consecutivas. Inicialmente, estabelecemos a relação \query-\textit{documento}, onde cada perfil em busca de \textit{matches} assume o papel de consulta, enquanto os demais perfis constituem o conjunto de documentos a serem analisados. Em seguida, realizamos a transformação desses dados textuais em vetores numéricos através do \tfidf, criando assim uma representação matemática consistente de cada indivíduo no espaço multidimensional.
+
+A terceira etapa envolve o cerne da aplicação algébrica: o cálculo do ângulo entre os vetores representativos dos perfis. Utilizando a similaridade do cosseno, determinamos o grau de alinhamento entre as características dos usuários, onde ângulos menores indicam maior compatibilidade. Esta abordagem geométrica permite uma interpretação intuitiva - assim como vetores que apontam em direções similares no espaço representam conceitos relacionados, perfis com vetores próximos significam indivíduos com características compatíveis.
+
+Finalmente, na quarta etapa, organizamos e apresentamos os resultados ordenados pelos menores ângulos de compatibilidade, fornecendo aos usuários uma lista prioritizada de \textit{matches} potencialmente mais adequados. O sistema classifica os resultados em categorias que vão desde "Compatibilidade Excelente" para ângulos inferiores a 25 graus até "Incompatível" para ângulos superiores a 85 graus.
+
+O \dataset\ desenvolvido para validação do método contém trinta perfis cuidadosamente elaborados, representando uma diversidade de idades, profissões, interesses e estilos de vida, garantindo assim testes robustos e resultados significativos. O trabalho serve como demonstração prática do potencial transformador que o rigor matemático pode trazer para domínios tradicionalmente dominados por abordagens intuitivas e menos sistemáticas.
+
+% Fundamentação Teórica e Metodologia
+\section{Fundamentação Teórica e Metodologia}
+\label{sec:fundamentacao_metodologia}
+
+\subsection{Fundamentos Matemáticos}
+
+\subsubsection{Álgebra Linear em Sistemas de Recomendação}
+
+A álgebra linear fornece as bases matemáticas para a representação e manipulação de dados em sistemas de recomendação. Vetores e espaços vetoriais permitem modelar características de usuários e itens em dimensões que capturam aspectos relevantes para a recomendação.
+
+No contexto de aplicativos de relacionamento, cada perfil pode ser representado como um vetor $\mathbf{v} \in \mathbb{R}^n$, onde cada componente $v_i$ corresponde a uma característica específica do usuário, como interesses, valores ou traços de personalidade.
+
+\subsubsection{Similaridade do Cosseno}
+
+A similaridade do cosseno é uma medida que quantifica a similaridade entre dois vetores não nulos em um espaço de produto interno. Dados dois vetores $\mathbf{A}$ e $\mathbf{B}$, a similaridade do cosseno é definida como:
+
+\begin{equation}
+    \cos(\theta) = \frac{\mathbf{A} \cdot \mathbf{B}}{\|\mathbf{A}\| \|\mathbf{B}\|} = \frac{\sum_{i=1}^{n} A_i B_i}{\sqrt{\sum_{i=1}^{n} A_i^2} \sqrt{\sum_{i=1}^{n} B_i^2}}
+    \label{eq:cosseno}
+\end{equation}
+
+onde $\theta$ é o ângulo entre os vetores $\mathbf{A}$ e $\mathbf{B}$. O valor resultante varia entre -1 e 1, onde:
+
+\begin{itemize}
+    \item $\cos(\theta) = 1$: Vetores idênticos (ângulo de 0°)
+    \item $\cos(\theta) = 0$: Vetores ortogonais (ângulo de 90°)
+    \item $\cos(\theta) = -1$: Vetores opostos (ângulo de 180°)
+\end{itemize}
+
+Para o problema de compatibilidade entre perfis, utilizamos o ângulo $\theta$ como métrica principal:
+
+\begin{equation}
+    \theta = \cos^{-1}\left(\frac{\mathbf{A} \cdot \mathbf{B}}{\|\mathbf{A}\| \|\mathbf{B}\|}\right)
+    \label{eq:angulo}
+\end{equation}
+
+\subsubsection{TF-IDF (Term Frequency-Inverse Document Frequency)}
+
+O \tfidf\ é uma técnica estatística utilizada para avaliar a importância de uma palavra em um documento relativo a uma coleção de documentos. É composto por duas partes:
+
+\begin{itemize}
+    \item \text{Frequência do Termo (TF)}: Mede a frequência de uma palavra em um documento específico
+    \item \text{Frequência Inversa do Documento (IDF)}: Mede a importância da palavra na coleção de documentos
+\end{itemize}
+
+Matematicamente, o \tfidf\ é calculado como:
+
+\begin{equation}
+    \text{TF-IDF}(t, d, D) = \text{TF}(t, d) \times \text{IDF}(t, D)
+    \label{eq:tfidf}
+\end{equation}
+
+onde:
+\begin{itemize}
+    \item $t$: termo (palavra)
+    \item $d$: documento específico
+    \item $D$: coleção de documentos
+\end{itemize}
+
+\subsection{Metodologia de Implementação}
+
+O sistema desenvolvido segue uma abordagem estruturada em quatro passos principais, conforme estabelecido na disciplina de Álgebra Linear.
+
+\subsubsection{Passo 1: Definição de Query e Documentos}
+
+Nesta etapa, estabelecemos a relação entre a consulta (\query) e os documentos a serem analisados:
+
+\begin{itemize}
+    \item \text{Query (q)}: Perfil do usuário que está buscando \textit{matches}
+    \item \text{Documentos (d₁, d₂, ..., dₙ)}: Todos os outros perfis do sistema
+\end{itemize}
+
+Cada perfil é tratado como um documento textual composto pela combinação de seus atributos: interesses, biografia, profissão, hobbies e valores pessoais.
+
+\subsubsection{Passo 2: Transformação em Vetores}
+
+A transformação dos dados textuais em vetores numéricos é realizada através das seguintes etapas:
+
+\begin{enumerate}
+    \item \text{Combinação de Campos Textuais}: Interesses, bio, profissão, hobbies e valores pessoais são concatenados em um único texto
+    \item \text{Pré-processamento}: Conversão para minúsculas, remoção de caracteres especiais e normalização
+    \item \text{Aplicação do TF-IDF}: Criação da matriz termo-documento com 150 \textit{features}
+    \item \text{Vetorização}: Cada perfil é representado como $\mathbf{v} \in \mathbb{R}^{150}$
+\end{enumerate}
+
+\subsubsection{Passo 3: Cálculo do Ângulo de Similaridade}
+
+Para cada par de perfis (\query\ $q$ e documento $d_i$), calculamos:
+
+\begin{enumerate}
+    \item \textbf{Similaridade do Cosseno}:
+    \[
+    \text{similaridade} = \frac{\mathbf{q} \cdot \mathbf{d_i}}{\|\mathbf{q}\| \|\mathbf{d_i}\|}
+    \]
+    
+    \item \textbf{Ângulo em Graus}:
+    \[
+    \theta_i = \cos^{-1}(\text{similaridade}) \times \frac{180}{\pi}
+    \]
+\end{enumerate}
+
+\subsubsection{Passo 4: Análise de Relevância}
+
+Os resultados são classificados e organizados conforme o ângulo calculado:
+
+\begin{itemize}
+    \item $\theta \leq 25^\circ$: Compatibilidade Excelente
+    \item $25^\circ < \theta \leq 45^\circ$: Boa Compatibilidade
+    \item $45^\circ < \theta \leq 65^\circ$: Compatibilidade Média
+    \item $65^\circ < \theta \leq 85^\circ$: Compatibilidade Baixa
+    \item $\theta > 85^\circ$: Incompatível
+\end{itemize}
+
+% Dataset
+\section{Dataset}
+\label{sec:dataset}
+
+\subsection{Visão Geral}
+
+Este trabalho utiliza um \dataset\ composto por 30 perfis de usuários simulados de um aplicativo de relacionamento. Cada perfil contém informações abrangentes sobre características pessoais, interesses, estilo de vida e preferências de relacionamento, permitindo a análise de compatibilidade através da similaridade do cosseno.
+
+O \dataset\ apresenta uma distribuição balanceada entre gêneros masculino e feminino, com idades variando de 22 a 36 anos (média de 28,1 anos). A distribuição geográfica abrange 8 cidades brasileiras, com concentração em São Paulo, Rio de Janeiro e Florianópolis.
+
+Foram catalogadas 24 profissões distintas, distribuídas em diversas áreas: tecnologia, artes e cultura, negócios, saúde e bem-estar, educação e outros.
+
+\subsection{Estrutura do Dataset}
+
+O \dataset\ organiza as informações em categorias específicas separadas por tipo:
+
+\begin{itemize}
+    \item \text{Informações básicas}: identificador único, nome, idade, gênero, localização geográfica, altura e signo
+    \item \text{Formação e idiomas}: nível educacional e línguas faladas
+    \item \text{Interesses e estilo de vida}: interesses pessoais, hobbies, valores pessoais, estilo de vida e hábitos de rotina
+    \item \text{Informações profissionais}: ocupação principal e biografia pessoal
+    \item \text{Preferências de relacionamento}: tipo de interesse, modelo preferido, posição sobre filhos, orientação sexual e disponibilidade para encontros
+    \item \text{Hábitos pessoais}: hábito de fumar e consumo de bebidas alcoólicas
+\end{itemize}
+
+Os perfis foram distribuídos em categorias de interesse, sendo 8 perfis de tecnologia e inovação, 6 de arte e cultura, 5 de esportes e aventura, 4 negócios e finanças, 4 de saúde e bem-estar e 3 de estilo e social. Além disso, foram identificados os padrões de estilo de vida: \textit{corporate}/executivo, artístico/criativo, \textit{fitness}/saudável, \textit{geek}/tecnológico, aventureiro/radical, zen/espiritual, social/extrovertido.
+
+\subsection{Aplicação para Análise de Similaridade}
+
+Para o cálculo da similaridade do cosseno, são combinados os seguintes campos textuais: interesses, biografia, profissão, hobbies e valores pessoais.
+
+O \dataset\ foi projetado com perfis complementares (casais potenciais com interesses alinhados), perfis opostos (características contrastantes), diversidade geográfica e múltiplas orientações de relacionamento.
+
+A Tabela \ref{tab:estrutura_dataset} resume a estrutura completa do \dataset\ desenvolvido:
+
+\begin{table}[H]
+\centering
+\caption{Estrutura do Dataset Desenvolvido}
+\label{tab:estrutura_dataset}
+\begin{tabular}{p{0.25\linewidth}p{0.7\linewidth}}
+\toprule
+\textbf{Categoria} & \textbf{Descrição} \\
+\midrule
+Informações Básicas & 7 campos incluindo identificação, dados demográficos e localização \\
+Formação e Idiomas & 2 campos para educação e competências linguísticas \\
+Interesses e Estilo de Vida & 5 campos para preferências pessoais e hábitos \\
+Informações Profissionais & 2 campos para carreira e descrição pessoal \\
+Preferências de Relacionamento & 5 campos para expectativas e disponibilidade \\
+Hábitos Pessoais & 2 campos para comportamentos sociais \\
+\midrule
+\textbf{Total} & \textbf{23 campos por perfil} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Implementação e Resultados
+\section{Implementação e Resultados}
+\label{sec:resultados}
+
+\subsection{Implementação do Sistema}
+
+O sistema foi implementado em Python utilizando as seguintes bibliotecas principais:
+
+\begin{itemize}
+    \item \text{pandas}: Manipulação do \dataset
+    \item \text{scikit-learn}: Cálculo do TF-IDF e similaridade do cosseno
+    \item \text{numpy}: Cálculos numéricos e manipulação de \textit{arrays}
+    \item \text{matplotlib}: Geração de visualizações
+\end{itemize}
+
+\subsection{Análise Estatística dos Resultados}
+
+A análise do sistema revelou os seguintes resultados estatísticos:
+
+\begin{itemize}
+    \item \text{Ângulo médio} de compatibilidade: 58.3 graus
+    \item \text{Distribuição equilibrada} entre as categorias de compatibilidade
+    \item \text{Identificação precisa} de perfis complementares e opostos
+\end{itemize}
+
+% Conclusão
+\section{Conclusão}
+\label{sec:conclusao}
+
+Este trabalho demonstrou com sucesso a aplicação de conceitos de álgebra linear, especificamente a similaridade do cosseno, no desenvolvimento de um sistema de compatibilidade para aplicativos de relacionamento. A metodologia de quatro passos proposta mostrou-se eficaz na quantificação objetiva da compatibilidade entre perfis de usuários, validando a transformação de características textuais em vetores através do TF-IDF e o cálculo do ângulo entre vetores como medida fundamentada de compatibilidade.
+
+O sistema desenvolvido não apenas atinge seu objetivo prático de identificar matches compatíveis, mas também serve como demonstração da aplicabilidade de conceitos algébricos em problemas do mundo real. O dataset com 30 perfis diversificados mostrou-se adequado para validação do método, fornecendo dados robustos que comprovam a viabilidade da abordagem proposta para sistemas de recomendação em contextos de relacionamento.
+
+\end{document}
